@@ -1,16 +1,34 @@
+
 #include <iostream>
+#include <string>
+#include <windows.h>
 using namespace std;
+
+
+void slowPrint(string text)
+{
+	int speed =50;
+    for (int i = 0; i < text.length(); i++)
+    {
+        cout << text[i];
+        cout.flush();       // 立刻把字顯示出來
+        Sleep(speed);       // 暫停 speed 毫秒
+    }	
+		cout << endl;
+}
 
 int main() {
     int energy;
     int choice;
-     cout << "=== Island Explorer V0.1 ===\n";
-     cout << "Please enter your energy\n (Your energy points are limited,MAX is 100 and min is 10)\n";
+     cout << "=== Island Explorer V0.1 ===" << endl;
+     cout << "Please enter your energy\n 
+	 cout << "(Your energy points are limited,MAX is 100 and min is 10)\n";
      cout << "Energy: ";
     if (!(cin >> energy)) {
         cout << "Invalid input.\n";
         return 0;
-    } if (energy > 100) {
+    } 
+	if (energy > 100) {
 		energy = 100;
         cout << "Your energy level is at its MAX,so your energy level is at 100.\n=== Let's start the game. ===\n"; 
 	} else if (energy < 10) {
@@ -30,7 +48,7 @@ int main() {
             energy -= 20;
             cout << "You found a cave!\n";
         } else {
-            cout << "Not enough energy.\n";
+            cout << "Not enough energy.\n"; 
         }
     } else if (choice == 2) {
         if (energy >= 10) {
